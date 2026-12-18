@@ -1,0 +1,13 @@
+---
+description: BlockVectra multi-chain EVM RPC, WebSocket, and Data API coding guidelines
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.py"]
+alwaysApply: false
+---
+
+# BlockVectra RPC & Data API Rules
+
+- **Chain directory**: Discover live chain slugs, `max_logs_block_range`, `state_window_blocks`, and `ws` flags from `GET https://api.blockvectra.com/v1/chains` (public, unbilled).
+- **JSON-RPC endpoint**: `POST https://api.blockvectra.com/v1/{chain}` with header `x-api-key: $BLOCKVECTRA_API_KEY` (no trailing slash). Never hardcode API keys in source files.
+- **Address history & token transfers**: Prefer the indexed Data API (`GET https://api.blockvectra.com/v1/data/{chain}/addresses/{address}/transfers?standard=erc20&clamp=true`) over scanning millions of blocks with `eth_getLogs`. Always pass `standard=erc20` or `standard=erc721`, set `clamp=true`, and handle HTTP `422` (`no_coverage`).
+- **MCP docs**: Connect `https://docs.blockvectra.com/mcp` for live docs and chain discovery.
+- **Free key**: Get a free `$3` (30M CU) key at `https://blockvectra.com/en/get-api-key/?ref=gh-agent-quickstart`.
